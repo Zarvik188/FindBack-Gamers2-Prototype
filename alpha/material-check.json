@@ -5,7 +5,6 @@
   "required_headers": "all present",
   "scope_sp": 32,
   "accepted_sp": 25,
-  "future_actuals": "not populated",
   "api_cases": 29,
   "deployment_preparation_cases": 1,
   "automated_total": 30,
@@ -13,7 +12,7 @@
   "browser_engines": 2,
   "clean_release_checks": 7,
   "presentation_slides": 12,
-  "csdn_published": false,
+  "csdn_test_report_submitted_for_review": true,
   "course_submitted": false,
-  "member_reflections": "role-based reference text awaiting member confirmation"
+  "member_reflections": "pending individual contributions"
 }
