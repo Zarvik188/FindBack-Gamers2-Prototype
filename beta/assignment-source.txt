@@ -1,0 +1,469 @@
+Teamwork-Beta Sprint-CSDN社区
+首页
+博客
+下载
+学习
+社区
+模型市场
+AI搜索
+AtomGit
+InsCode
+技术会议
+墨衍
+MoGrow
+收藏
+历史
+会员中心
+创作中心
+联系我们
+工作时间: 8:30 - 22:00
+客服电话: 400-660-0108
+kefu@csdn.net
+在线客服
+关于我们
+招贤纳士
+商务合作
+寻求报道
+协议专区
+友情链接
+视觉中国
+500px
+直聘网
+优设网
+CSDN文库
+CSDN下载
+CSDN问答
+京ICP备19004658号
+经营性网站备案信息
+公安备案号11010502030143
+营业执照
+北京互联网违法和不良信息举报中心
+家长监护
+中国互联网举报中心
+网络110报警服务
+Chrome商店下载
+账号管理规范
+版权与免责声明
+版权申诉
+出版物许可证
+©1999-2026北京创新乐知网络技术有限公司
+2601_FZU-MU_SE
+全部
+活动专区
+学习资料
+作业
+作业提交
+登录/注册
+社区
+>
+2601_FZU-MU_SE
+>
+作业
+>
+帖子详情
+Teamwork-Beta Sprint
+2026-11-30 20:25:41
+999 阅读
+AI 写同款
+·
+GEO 优化
+AI 选题
+数据监测
+一键分发
+›
+心态773
+墨衍会员
+·
+AI 创作全网分发
+墨衍智能分发
+通过墨衍一键同步至各平台
+可同步平台
+CSDN
+微信公众号
+微博
+知乎
+掘金
+百家号
+博客园
+抖音
+小红书
+你的文章也可以这样分发
+墨衍会员
+¥399
+起/年，写一次发全网
+我也要
+→
+关注
++ 加入社区
+github打不开的解决方案（超简单）
+官网打不开的解决方案
+阅读详情
+Deadline
+Start Date: November 30, 2026
+Deadline: December 13, 2026, at 23:59
+Please arrange your time carefully and complete the tasks progressively throughout the assignment period. Do not leave multiple tasks until the last few days.
+Please note that CSDN blog posts may require time for review. Teams are encouraged to publish their blogs and submit their assignments in advance.
+目录
+Deadline
+1. Assignment Requirements
+1.1 Blog Submissions and Deliverables
+1.2 Improvements and New Features for the Beta Stage
+2. Beta Sprint Blog Requirements
+2.1 Scrum Report
+(1) Individual Progress Reports
+(2) Code Commits and Issue Records
+(3) Testing and Other Work Results
+(4) Scrum Meeting Photo
+2.2 Project Manager (PM) Report
+(1) Overall Project Progress
+(2) Burn-up Chart
+(3) Changes in Project Scope
+(4) Latest Project Demonstration
+3. Beta Sprint Summary Blog Requirements
+3.1 Completion of Planned Tasks
+3.2 Completion of Improvement Plans
+3.3 Runnable Project and Access Information
+3.4 Project Feature Demonstrations
+3.5 Individual Reflections
+3.6 Team Member Contributions
+4. Scoring Rules
+4.1 Defense Score
+4.2 Blog Score (100 Points)
+4.3 Final Assignment Score
+5. Blog Guidelines
+5.1 Submission Rules
+Late Submission
+Missed Deadline
+Assignment Plagiarism
+Forgery of Submission
+Early Submission and Revisions
+5.2 Important Notes
+5.3 Questions and Clarifications
+6. Project Defense and Practical Demonstration
+7. Final Submission Checklist
+1. Assignment Requirements
+1.1 Blog Submissions and Deliverables
+The following tasks are generally arranged in chronological order. Each team should plan its schedule accordingly.
+No.
+Required Deliverable
+Quantity
+Requirements
+1
+Beta Stage Blog Collection
+1
+Create a pinned or main index blog containing links to all required blog posts.
+2
+Alpha Stage Problem Summary
+1
+Publish before the Beta sprint begins and add the link to the blog collection.
+3
+Preparing for Everything
+1
+Publish before the Beta sprint begins and add the link to the blog collection.
+4
+Team Coding Standards
+1
+Document the team's coding standards.
+5
+Beta Sprint Blogs
+5
+Publish on five different days during the assignment period.
+6
+User Usage Survey Report
+1
+Summarize user feedback and survey results.
+7
+Beta Sprint Summary
+1
+Summarize the outcomes of the Beta sprint.
+8
+Project Demonstration and Defense
+1
+Conduct an in-class project demonstration and defense.
+9
+Defense PPT
+1
+Prepare presentation slides for the project defense.
+Important:
+All required blog posts must be linked in the Beta Stage Blog Collection. The five Beta sprint blogs must be published on different days.
+During the Alpha sprint, many students experienced learning by doing, including learning a new programming language, using Git, and building a complete software project. However, teams also encountered various problems and may not yet have fully understood the meaning of learning by doing in software engineering.
+Before starting the Beta sprint, each team should hold a retrospective meeting, reflect on the problems encountered during the Alpha stage, and identify areas for improvement.
+1.2 Improvements and New Features for the Beta Stage
+Each team should identify the features to be improved and the new features to be implemented in the Beta stage. Particular attention should be paid to the following aspects:
+Team collaboration and division of labor:
+Address the shortcomings identified during the Alpha stage and improve the allocation of responsibilities and team collaboration.
+Tools and development processes:
+Improve relevant tools and workflows, such as version control and software testing.
+Blog and sprint planning:
+Plan the content and publication schedule of all required blogs, as well as the overall sprint schedule.
+Sprint documentation:
+Follow the specific requirements for the Beta sprint blogs described below.
+2. Beta Sprint Blog Requirements
+Each team must publish
+five Beta sprint blogs on five different days
+during the assignment period.
+Each sprint blog consists of two parts:
+Scrum Report
+Project Manager (PM) Report
+2.1 Scrum Report
+(1) Individual Progress Reports
+Each team member should report the following information:
+Tasks completed since the previous stand-up meeting.
+Time spent on each task and the estimated time remaining.
+Problems or difficulties encountered.
+Tasks planned before the next stand-up meeting.
+The information may be presented in a table using the following format:
+Student ID / Name
+Tasks Completed
+Time Spent
+Estimated Time Remaining
+Problems / Difficulties
+Planned Tasks
+...
+...
+...
+...
+...
+...
+...
+...
+...
+...
+...
+...
+(2) Code Commits and Issue Records
+For team members responsible for software development:
+Code commits must be provided as evidence of completed development work.
+Provide the corresponding Issue details and relevant commit links or screenshots.
+Penalty: If the required evidence is missing, 2 points will be deducted from that day's sprint blog score.
+(3) Testing and Other Work Results
+For team members responsible for testing or other non-development tasks, specific work results must be provided, such as screenshots, test reports, or other relevant deliverables.
+Penalty: If the required evidence is missing, 2 points will be deducted from that day's sprint blog score.
+(4) Scrum Meeting Photo
+Each sprint blog must include a genuine, unstaged photo of the team's daily Scrum meeting. Team members may cover or blur their faces to protect their privacy.
+Penalty: If a Scrum meeting photo is reused, that day's sprint blog will receive 0 points.
+2.2 Project Manager (PM) Report
+(1) Overall Project Progress
+Summarize the progress of the entire project, including:
+Total planned workload:
+The estimated time required for all tasks or the total number of Issues.
+Completed workload:
+The time taken to complete the work or the number of completed Issues.
+Remaining workload:
+The estimated time required for the remaining tasks or the number of outstanding Issues.
+(2) Burn-up Chart
+Provide a
+burn-up chart
+that accurately reflects the actual progress of the project.
+(3) Changes in Project Scope
+Record changes in the total workload or number of tasks. Explain newly discovered tasks or requirements that were not identified during the initial planning stage. Charts may be used to illustrate these changes.
+(4) Latest Project Demonstration
+Provide screenshots, GIFs, or videos showing the latest running version of relevant project features or modules.
+Penalty: If the required project demonstration is missing, 2 points will be deducted from that day's sprint blog score.
+3. Beta Sprint Summary Blog Requirements
+The Beta Sprint Summary blog must include the following content.
+3.1 Completion of Planned Tasks
+Review the tasks established before the start of the Beta sprint, including features to be improved and new features to be implemented.
+Use a table to present the completion status of each task. For unfinished tasks, clearly describe the actual degree of completion.
+Planned Task / Feature
+Expected Outcome
+Completion Status
+Actual Progress
+...
+...
+...
+...
+...
+...
+...
+...
+3.2 Completion of Improvement Plans
+Review the improvement plans proposed in the following two blogs before the Beta sprint:
+Alpha Stage Problem Summary
+Preparing for Everything
+Explain how these plans were implemented and their actual completion status.
+3.3 Runnable Project and Access Information
+Provide the relevant information that allows teachers, teaching assistants, and students to access and run the project, such as:
+Runnable project links.
+Project files or installation packages.
+Program QR codes, where applicable.
+For mobile applications, such as WeChat Mini Programs or other apps, teams should understand the relevant publication and review procedures, including the time required for approval, and make preparations in advance.
+3.4 Project Feature Demonstrations
+Provide screenshots, GIFs, or videos demonstrating each implemented project feature.
+3.5 Individual Reflections
+Each team member should summarize their experience, gains, and insights during the Beta sprint.
+3.6 Team Member Contributions
+Describe the division of labor and contribution of each team member using the following Markdown table:
+Student ID
+Task Description
+Contribution
+...
+...
+...
+...
+...
+...
+...
+...
+...
+4. Scoring Rules
+4.1 Defense Score
+The defense score follows the same evaluation method as previous assignments.
+Evaluator
+Weight
+Other teams
+25%
+Teaching assistants
+35%
+Teachers
+40%
+Total
+100%
+The defense score is calculated as follows:
+Defense Score = Average Score from Other Teams × 25% + Average Teaching Assistant Score × 35% + Average Teacher Score × 40%
+The average score from other teams is calculated by dividing the sum of their scores by the total number of teams minus one.
+4.2 Blog Score (100 Points)
+Evaluation Item
+Points
+Alpha Stage Problem Summary (retrospective reflection)
+20
+Preparing for Everything: questions related to assumptions, goals, plans, design, implementation, testing, and release
+14
+Five Beta Sprint Blogs
+28
+User Usage Survey Report
+10
+Beta Sprint Summary Blog
+12
+Project plan, completion status, implementation of improvement plans, runnable project links, and screenshots
+10
+Sprint experience, team members' division of labor, and collaboration
+6
+Total
+100
+4.3 Final Assignment Score
+Final Assignment Score = Defense Score × 60% + Blog Score × 40%
+5. Blog Guidelines
+5.1 Submission Rules
+The submission time of the blog is determined by the submission time recorded on the class assignment page. The submission time of required files is determined by the submission time recorded on GitHub.
+Assignments submitted before the deadline will receive their actual scores.
+If a published CSDN blog is still under review and temporarily displays a 404 error, teams may submit the blog link to the class assignment page before the deadline and wait for the review to be completed.
+Upload failures, network problems, and other technical issues will not be accepted as valid reasons for resubmission or late submission.
+Late Submission
+Assignments submitted within two days after the deadline will be considered late submissions.
+Final Score = Actual Score × 50%
+Assignments that have been completed but not submitted on time will be subject to the same penalty.
+Missed Deadline
+If the blog is not submitted within two days after the deadline, the assignment will be considered missed and will receive
+0 points
+.
+Assignment Plagiarism
+If the teaching assistant finds that two blogs contain excessively similar text, images, or code, both assignments will be considered plagiarized.
+Penalty: −100% of the assignment score. Please note that this is a negative score.
+Forgery of Submission
+Submitting an incomplete assignment blog merely to occupy a submission position will be considered a forged submission.
+Penalty: 0 points.
+Early Submission and Revisions
+Teams that submit their assignments early are encouraged to respond actively to feedback from teachers and teaching assistants and make corresponding revisions before the deadline. These improvements will be taken into consideration during grading.
+Editing assignment blog content after the deadline is not allowed.
+5.2 Important Notes
+Announcements released in the class group are also part of the assignment requirements. Please check them regularly.
+If teams are required to fill in additional information in the class group but fail to do so before the deadline,
+50% of the actual score will be deducted
+.
+Questions regarding assignment requirements should be raised in the class group at least three days before the deadline.
+Any changes to the assignment requirements will be announced by the teaching assistant in the class group. Teams must follow the updated requirements.
+Respond promptly to feedback from teachers and teaching assistants and make the corresponding revisions before the deadline.
+Continue to check class group announcements even after submitting the assignment.
+5.3 Questions and Clarifications
+If any part of the assignment is unclear, please ask questions in the QQ or WeChat class group.
+6. Project Defense and Practical Demonstration
+Each team must prepare a defense PPT and conduct an in-class project demonstration.
+During the defense, teams should integrate presentation slides with practical demonstrations of their projects. The majority of the defense time should be devoted to demonstrating actual working features and practical examples.
+7. Final Submission Checklist
+Before submitting the assignment, please check the following items:
+Beta Stage Blog Collection, including links to all required blogs
+Alpha Stage Problem Summary, published before the Beta sprint
+Preparing for Everything, published before the Beta sprint
+Team Coding Standards blog
+Five Beta Sprint Blogs, published on five different days
+Individual progress reports and supporting work records
+Scrum meeting photos
+PM reports and burn-up charts
+Latest project screenshots, GIFs, or videos
+User Usage Survey Report
+Beta Sprint Summary blog
+Completion status of planned tasks and improvement plans
+Runnable project links, files, or QR codes, where applicable
+Project feature demonstrations
+Individual reflections and team member contribution table
+Defense PPT and preparation for the classroom demonstration
+Required GitHub files and class group information
+Final blog submission on the class assignment page
+Assignment Period: November 30 – December 13, 2026
+Final Deadline: December 13, 2026, at 23:59
+Please plan your work carefully, publish the required blogs on time, and complete all necessary submissions before the deadline.
+...全文
+配置赞助广告
+取 消
+确 定
+0人已提交
+完成率0%
+提交任务
+暂无数据
+暂无数据
+确认
+提交任务
+确定
+取消
+确定
+取消
+修改积分
+确定
+取消
+请选择导出文件
+确定
+多电平双向DC/DC直流变换器的工作原理（以三电平为例子）
+多电平双向DCDC变换器的工作原理一、所用论文和参考文献1.1 主要是中文的文献二、工作原理和重要概念2.1 飞跨电容的作用2.2 三电平的工作原理1.3 多电平的优点二，一些注意点2.1 电感电流的变化2.2 多飞跨电容 多余三个电平的时候的解释（截图居多）
+一、所用论文和参考文献
+1.1 主要是中文的文献
+用于超级电容储能系统的三电平双向直流变换器及其控制 （期刊）
+ 多电平直流变换器及其控制...
+阅读详情
+相关推荐
+换一换
+神经网络自校正PID控制器自适应PID研究（Matlab代码实现）
+内容概要：本文系统研究了神经网络自校正PID控制器在自适应控制中的应用，重点通过Matlab代码实现了该控制器的设计与仿真，并将其应用于永磁同步电机（PMSM）等复杂非线性系统的速度控制中。文章详细对比了该方法与传统PID控制、滑模控制的性能差异，验证了其在动态响应精度、鲁棒性及自适应调节能力方面的显著优势。资源包还提供了丰富的Simulink仿真模型，涵盖无位置传感器控制、高频注入法、负载转矩估计、滑模观测器、谐波抑制、弱磁控制等多种先进电机控制策略，构建了一个面向高性能电机驱动的综合算法研究平台。;  
+适合人群：具备自动控制理论基础和Matlab/Simulink仿真能力的研究生、科研人员，以及从事电机控制、智能控制算法开发的工程技术人员。;  
+使用场景及目标：①深入掌握神经网络与PID融合的自校正机制及其在非线性系统中的自适应调控原理；②开展PMSM先进控制策略（如无感控制、滑模观测、负载估计）的建模仿真与性能对比分析；③支撑科研项目验证、学术论文复现或毕业课题的技术实现与创新拓展。;  
+阅读建议：建议结合所提供的Matlab代码与Simulink模型进行动手实践，重点关注控制器结构设计、参数整定过程及仿真结果分析，同时参考配套文献以深化对控制理论和工程应用背景的理解，从而实现从理论到仿真的完整闭环学习与创新能力提升。
+@橘柑橙柠桔柚
+usecase.svg
+usecase.svg
+2601_97257382
+ESP32物联网开发实战项目 - 温湿度监测上云教程：DHT11采集、WiFi连接、MQTT上报、OLED显示与手机端查看全套源码
+从接线到上云一步步做，每步含完整代码、接线表与预期输出，零基础照着做就能让温湿度数据实时显示在手机。 本教程做一个能联网的温湿度监测节点：ESP32 读取 DHT11 温湿度，本地 OLED 屏实时显示，同时通过 WiFi 把数据发到 MQTT 服务器，手机客户端订阅同一主题即可远程看到读数。 采用先拆后合的结构：DHT11 采集、OLED 显示、WiFi 连接、MQTT 上报四个模块各自有独立验证程序和预期串口输出，逐个跑通后再合并为完整监测程序，出错能快速定位到具体模块。
+LCG元
+x86 16位微处理器 8086的逻辑结构图
+x86 16位微处理器 8086的逻辑结构图
+iltrrain
+md-20261204(fr1122).zip
+md-20261204(fr1122).zip
+chuchu00000000
+Teamwork-Beta Sprint
+Deadline Start Date: November 30, 2026 Deadline: December 13, 2026, at 23:59 Please arrange your time carefully and complete
+复制链接
+扫一扫
+举报
+打赏
+心态773
+2601_FZU-MU_SE
+·
+177 成员
+·
+339 内容
++ 关注
++ 加入社区
+评论
+切换为时间正序
+暂无评论，来说两句吧

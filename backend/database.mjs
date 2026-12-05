@@ -4,6 +4,9 @@ export function openDatabase(filename = new URL('./data/findback.db', import.met
   if (filename instanceof URL) fs.mkdirSync(new URL('.', filename), { recursive: true });
   const sqlite = new DatabaseSync(filename);
   sqlite.exec(fs.readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
+  if (!sqlite.prepare('PRAGMA table_info(items)').all().some(column => column.name === 'tags')) {
+    sqlite.exec("ALTER TABLE items ADD COLUMN tags TEXT NOT NULL DEFAULT '[]'");
+  }
   sqlite.exec('PRAGMA journal_mode=WAL;');
   function prepare(sql) {
     let values = [];

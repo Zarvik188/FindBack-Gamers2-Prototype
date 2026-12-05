@@ -1,0 +1,92 @@
+[
+  {
+    "prompt": "a backpack or school bag",
+    "category": "生活用品",
+    "tag": "背包"
+  },
+  {
+    "prompt": "a pair of headphones or wireless earbuds",
+    "category": "数码电子",
+    "tag": "耳机"
+  },
+  {
+    "prompt": "a set of metal keys on a keychain",
+    "category": "钥匙配饰",
+    "tag": "钥匙"
+  },
+  {
+    "prompt": "a book or textbook",
+    "category": "书籍文具",
+    "tag": "书本"
+  },
+  {
+    "prompt": "a water bottle or thermos cup",
+    "category": "生活用品",
+    "tag": "水杯"
+  },
+  {
+    "prompt": "an umbrella",
+    "category": "生活用品",
+    "tag": "雨伞"
+  },
+  {
+    "prompt": "a smartphone or mobile phone",
+    "category": "数码电子",
+    "tag": "手机"
+  },
+  {
+    "prompt": "a laptop computer",
+    "category": "数码电子",
+    "tag": "电脑"
+  },
+  {
+    "prompt": "an identity card or student card",
+    "category": "证件卡片",
+    "tag": "证件卡"
+  },
+  {
+    "prompt": "a wallet or purse",
+    "category": "生活用品",
+    "tag": "钱包"
+  },
+  {
+    "prompt": "a wristwatch",
+    "category": "钥匙配饰",
+    "tag": "手表"
+  },
+  {
+    "prompt": "a pair of eyeglasses",
+    "category": "生活用品",
+    "tag": "眼镜"
+  },
+  {
+    "prompt": "a pen or pencil",
+    "category": "书籍文具",
+    "tag": "文具"
+  },
+  {
+    "prompt": "a charging cable or power adapter",
+    "category": "数码电子",
+    "tag": "充电配件"
+  },
+  {
+    "prompt": "a piece of clothing",
+    "category": "生活用品",
+    "tag": "衣物"
+  },
+  {
+    "prompt": "a small jewelry accessory",
+    "category": "钥匙配饰",
+    "tag": "饰品"
+  },
+  {
+    "prompt": "a landscape with no lost object",
+    "category": "其他",
+    "tag": "非物品图片"
+  },
+  {
+    "prompt": "an unclear or unrecognizable object",
+    "category": "其他",
+    "tag": "待确认"
+  }
+]

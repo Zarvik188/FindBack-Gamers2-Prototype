@@ -1,0 +1,168 @@
+[
+  {
+    "image": "bag",
+    "elapsed_ms": 52,
+    "model": "CLIP ViT-B/32 (ONNX q8)",
+    "category": "生活用品",
+    "tags": [
+      "背包"
+    ],
+    "candidates": [
+      {
+        "category": "生活用品",
+        "tag": "背包",
+        "score": 0.9992
+      },
+      {
+        "category": "生活用品",
+        "tag": "钱包",
+        "score": 0.0003
+      },
+      {
+        "category": "生活用品",
+        "tag": "衣物",
+        "score": 0.0001
+      }
+    ],
+    "needs_review": false,
+    "note": "已按图片推荐，可手动修改；分值表示候选间相对相似度"
+  },
+  {
+    "image": "headphones",
+    "elapsed_ms": 44,
+    "model": "CLIP ViT-B/32 (ONNX q8)",
+    "category": "数码电子",
+    "tags": [
+      "耳机"
+    ],
+    "candidates": [
+      {
+        "category": "数码电子",
+        "tag": "耳机",
+        "score": 0.9969
+      },
+      {
+        "category": "数码电子",
+        "tag": "充电配件",
+        "score": 0.0017
+      },
+      {
+        "category": "钥匙配饰",
+        "tag": "饰品",
+        "score": 0.0004
+      }
+    ],
+    "needs_review": false,
+    "note": "已按图片推荐，可手动修改；分值表示候选间相对相似度"
+  },
+  {
+    "image": "keys",
+    "elapsed_ms": 43,
+    "model": "CLIP ViT-B/32 (ONNX q8)",
+    "category": "钥匙配饰",
+    "tags": [
+      "钥匙"
+    ],
+    "candidates": [
+      {
+        "category": "钥匙配饰",
+        "tag": "钥匙",
+        "score": 0.9959
+      },
+      {
+        "category": "生活用品",
+        "tag": "钱包",
+        "score": 0.0009
+      },
+      {
+        "category": "证件卡片",
+        "tag": "证件卡",
+        "score": 0.0009
+      }
+    ],
+    "needs_review": false,
+    "note": "已按图片推荐，可手动修改；分值表示候选间相对相似度"
+  },
+  {
+    "image": "book",
+    "elapsed_ms": 41,
+    "model": "CLIP ViT-B/32 (ONNX q8)",
+    "category": "书籍文具",
+    "tags": [
+      "书本"
+    ],
+    "candidates": [
+      {
+        "category": "书籍文具",
+        "tag": "书本",
+        "score": 0.9579
+      },
+      {
+        "category": "证件卡片",
+        "tag": "证件卡",
+        "score": 0.0113
+      },
+      {
+        "category": "其他",
+        "tag": "待确认",
+        "score": 0.0094
+      }
+    ],
+    "needs_review": false,
+    "note": "已按图片推荐，可手动修改；分值表示候选间相对相似度"
+  },
+  {
+    "image": "cup",
+    "elapsed_ms": 40,
+    "model": "CLIP ViT-B/32 (ONNX q8)",
+    "category": "生活用品",
+    "tags": [
+      "水杯"
+    ],
+    "candidates": [
+      {
+        "category": "生活用品",
+        "tag": "水杯",
+        "score": 0.9976
+      },
+      {
+        "category": "数码电子",
+        "tag": "耳机",
+        "score": 0.0008
+      },
+      {
+        "category": "其他",
+        "tag": "待确认",
+        "score": 0.0005
+      }
+    ],
+    "needs_review": false,
+    "note": "已按图片推荐，可手动修改；分值表示候选间相对相似度"
+  },
+  {
+    "image": "umbrella",
+    "elapsed_ms": 42,
+    "model": "CLIP ViT-B/32 (ONNX q8)",
+    "category": "其他",
+    "tags": [],
+    "candidates": [
+      {
+        "category": "生活用品",
+        "tag": "背包",
+        "score": 0.3632
+      },
+      {
+        "category": "数码电子",
+        "tag": "充电配件",
+        "score": 0.1355
+      },
+      {
+        "category": "生活用品",
+        "tag": "雨伞",
+        "score": 0.0609
+      }
+    ],
+    "needs_review": true,
+    "note": "识别不确定，请手动确认分类和标签"
+  }
+]

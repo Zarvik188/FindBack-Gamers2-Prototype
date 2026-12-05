@@ -25,3 +25,8 @@ __pycache__/
 alpha/.export/
 alpha/.history/
 alpha/.build*/
+
+ai/models/
+.venv-ai/
+ai/node_modules/
+beta/.build/

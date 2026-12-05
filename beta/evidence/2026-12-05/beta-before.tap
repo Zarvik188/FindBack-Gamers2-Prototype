@@ -1,0 +1,153 @@
+TAP version 13
+# Subtest: B01: pending applicant can withdraw, keeps history, and can apply again
+not ok 1 - B01: pending applicant can withdraw, keeps history, and can apply again
+  ---
+  duration_ms: 29.2774
+  type: 'test'
+  location: 'Z:\\大学资料\\30-bigstudy 树\\fist half\\EE308FZ 软件工程\\FindBack_A\\tests\\beta.test.mjs:25:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    file:///Z:/%E5%A4%A7%E5%AD%A6%E8%B5%84%E6%96%99/30-bigstudy%20%E6%A0%91/fist%20half/EE308FZ%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/FindBack_A/tests/beta.test.mjs:27:10
+    async fixture (file:///Z:/%E5%A4%A7%E5%AD%A6%E8%B5%84%E6%96%99/30-bigstudy%20%E6%A0%91/fist%20half/EE308FZ%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/FindBack_A/tests/beta.test.mjs:21:5)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: B01: owner and administrator cannot withdraw another user claim
+not ok 2 - B01: owner and administrator cannot withdraw another user claim
+  ---
+  duration_ms: 4.3701
+  type: 'test'
+  location: 'Z:\\大学资料\\30-bigstudy 树\\fist half\\EE308FZ 软件工程\\FindBack_A\\tests\\beta.test.mjs:35:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 403
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 403
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    file:///Z:/%E5%A4%A7%E5%AD%A6%E8%B5%84%E6%96%99/30-bigstudy%20%E6%A0%91/fist%20half/EE308FZ%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/FindBack_A/tests/beta.test.mjs:37:47
+    async fixture (file:///Z:/%E5%A4%A7%E5%AD%A6%E8%B5%84%E6%96%99/30-bigstudy%20%E6%A0%91/fist%20half/EE308FZ%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/FindBack_A/tests/beta.test.mjs:21:5)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: B01: withdrawal requires login and unknown claims return 404
+not ok 3 - B01: withdrawal requires login and unknown claims return 404
+  ---
+  duration_ms: 4.3248
+  type: 'test'
+  location: 'Z:\\大学资料\\30-bigstudy 树\\fist half\\EE308FZ 软件工程\\FindBack_A\\tests\\beta.test.mjs:39:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 401
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 401
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    file:///Z:/%E5%A4%A7%E5%AD%A6%E8%B5%84%E6%96%99/30-bigstudy%20%E6%A0%91/fist%20half/EE308FZ%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/FindBack_A/tests/beta.test.mjs:41:10
+    async fixture (file:///Z:/%E5%A4%A7%E5%AD%A6%E8%B5%84%E6%96%99/30-bigstudy%20%E6%A0%91/fist%20half/EE308FZ%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/FindBack_A/tests/beta.test.mjs:21:5)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: B01: repeated withdrawal is rejected and withdrawn evidence cannot be approved
+not ok 4 - B01: repeated withdrawal is rejected and withdrawn evidence cannot be approved
+  ---
+  duration_ms: 3.7135
+  type: 'test'
+  location: 'Z:\\大学资料\\30-bigstudy 树\\fist half\\EE308FZ 软件工程\\FindBack_A\\tests\\beta.test.mjs:44:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    file:///Z:/%E5%A4%A7%E5%AD%A6%E8%B5%84%E6%96%99/30-bigstudy%20%E6%A0%91/fist%20half/EE308FZ%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/FindBack_A/tests/beta.test.mjs:47:10
+    async fixture (file:///Z:/%E5%A4%A7%E5%AD%A6%E8%B5%84%E6%96%99/30-bigstudy%20%E6%A0%91/fist%20half/EE308FZ%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/FindBack_A/tests/beta.test.mjs:21:5)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: B01: approved claims cannot be withdrawn during handover
+not ok 5 - B01: approved claims cannot be withdrawn during handover
+  ---
+  duration_ms: 3.6072
+  type: 'test'
+  location: 'Z:\\大学资料\\30-bigstudy 树\\fist half\\EE308FZ 软件工程\\FindBack_A\\tests\\beta.test.mjs:50:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    file:///Z:/%E5%A4%A7%E5%AD%A6%E8%B5%84%E6%96%99/30-bigstudy%20%E6%A0%91/fist%20half/EE308FZ%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/FindBack_A/tests/beta.test.mjs:53:10
+    async fixture (file:///Z:/%E5%A4%A7%E5%AD%A6%E8%B5%84%E6%96%99/30-bigstudy%20%E6%A0%91/fist%20half/EE308FZ%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/FindBack_A/tests/beta.test.mjs:21:5)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: B02: own posts have disjoint pages and never expose another owner posts
+ok 6 - B02: own posts have disjoint pages and never expose another owner posts
+  ---
+  duration_ms: 4.1231
+  type: 'test'
+  ...
+# Subtest: B03: unread count includes messages older than display limit, only for current user
+not ok 7 - B03: unread count includes messages older than display limit, only for current user
+  ---
+  duration_ms: 3.7651
+  type: 'test'
+  location: 'Z:\\大学资料\\30-bigstudy 树\\fist half\\EE308FZ 软件工程\\FindBack_A\\tests\\beta.test.mjs:64:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    undefined !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  operator: 'strictEqual'
+  stack: |-
+    file:///Z:/%E5%A4%A7%E5%AD%A6%E8%B5%84%E6%96%99/30-bigstudy%20%E6%A0%91/fist%20half/EE308FZ%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/FindBack_A/tests/beta.test.mjs:67:50
+    async fixture (file:///Z:/%E5%A4%A7%E5%AD%A6%E8%B5%84%E6%96%99/30-bigstudy%20%E6%A0%91/fist%20half/EE308FZ%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/FindBack_A/tests/beta.test.mjs:21:5)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 1
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 116.778

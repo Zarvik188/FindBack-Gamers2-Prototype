@@ -1,6 +1,6 @@
 /** Framework-independent HTTP service. D1-compatible parameterized database API. */
 const CATEGORIES = ['数码电子', '证件卡片', '钥匙配饰', '书籍文具', '生活用品', '其他'];
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0-beta';
 class ApiError extends Error { constructor(status, message) { super(message); this.status = status; } }
 const fail = (code, message) => { throw new ApiError(code, message); };
 const now = () => new Date().toISOString();
@@ -23,7 +23,31 @@ const event = (db, itemId, actorId, action, note = '') => db.prepare('INSERT INT
 function publicItem(item) {
   const { private_note, ...rest } = item;
   // Private answers never appear in public list/detail responses.
-  return rest;
+  return { ...rest, tags: parseTags(rest.tags) };
+}
+function parseTags(value) {
+  if (Array.isArray(value)) return value;
+  try { const result = JSON.parse(value || '[]'); return Array.isArray(result) ? result : []; } catch { return []; }
+}
+function itemTags(value) {
+  if (value === undefined) return [];
+  if (!Array.isArray(value) || value.length > 5 || value.some(t => typeof t !== 'string' || !/^[\p{L}\p{N}]{1,12}$/u.test(t))) fail(400, '最多填写 5 个标签，每个标签限 1–12 个中英文或数字');
+  return [...new Set(value)];
+}
+async function candidateMatches(db, query) {
+  const rows = await db.prepare("SELECT i.id,i.title,i.type,i.category,i.tags,i.place,i.happened_on,i.image,i.visual,i.owner_id,u.name AS owner_name FROM items i JOIN users u ON u.id=i.owner_id WHERE i.moderation='approved' AND i.status='open' AND i.type=? ORDER BY i.created_at DESC,i.id LIMIT 500").bind(query.type === 'lost' ? 'found' : 'lost').all();
+  return rows.results.filter(i => i.id !== query.id && i.owner_id !== query.owner_id).map(i => {
+    const tags = parseTags(i.tags), overlap = tags.filter(t => query.tags.includes(t));
+    if (query.tags.length && tags.length && !overlap.length) return null;
+    const reasons = [];
+    let score = 0;
+    if (overlap.length) { score += 4 * overlap.length; reasons.push('相同标签：' + overlap.join('、')); }
+    if (i.category === query.category && query.category !== '其他') { score += 2; reasons.push('物品分类相同'); }
+    if (!score) return null;
+    if (query.place && query.place === i.place) { score++; reasons.push('地点相同'); }
+    if (query.happened_on && query.happened_on === i.happened_on) { score++; reasons.push('发生日期相同'); }
+    return { ...i, tags, match_score: score, reasons };
+  }).filter(Boolean).sort((a,b) => b.match_score - a.match_score || a.id.localeCompare(b.id)).slice(0,6);
 }
 async function seedDemo(db) {
   const ts = now(), date = ts.slice(0, 10);
@@ -39,6 +63,8 @@ async function seedDemo(db) {
   ];
   for (const [iid, type, title, category, place, description, question, answer, visual] of samples) {
     statements.push(db.prepare('INSERT OR IGNORE INTO items(id,owner_id,type,title,category,place,happened_on,description,question,private_note,visual,moderation,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)').bind(iid, type === 'lost' ? 'demo-claimant' : 'demo-owner', type, title, category, place, date, description, question, answer, visual, 'approved', ts, ts));
+    const sampleTags = { bag:'背包',headphones:'耳机',keys:'钥匙',book:'书本',cup:'水杯',umbrella:'雨伞' };
+    statements.push(db.prepare("UPDATE items SET tags=? WHERE id=? AND tags='[]'").bind(JSON.stringify([sampleTags[visual]]),iid));
   }
   await db.batch(statements);
 }
@@ -71,6 +97,19 @@ export async function handleApi(request, env) {
     }
     if (route === '/api/health' && method === 'GET') { await db.prepare('SELECT 1').first(); return json({ ok: true, version: VERSION, mode: env.DEMO_MODE === 'false' ? 'standard' : 'teaching-demo' }); }
     if (route === '/api/me' && method === 'GET') return json({ user: userView(me) });
+    if (route === '/api/ai/recognize' && method === 'POST') {
+      requireUser();
+      if (typeof body.image !== 'string' || body.image.length > 340000 || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(body.image)) fail(400, '请上传 250 KB 内的 PNG/JPEG/WebP 图片');
+      if (!env.IMAGE_AI) fail(503, '图像模型未启动，请手动选择分类和标签');
+      try { return json(await env.IMAGE_AI(body.image)); }
+      catch (error) { fail(error.status === 429 ? 429 : 503, error.message || '图像识别暂不可用'); }
+    }
+    if (route === '/api/matches' && method === 'POST') {
+      requireUser();
+      if (!['lost','found'].includes(body.type) || !CATEGORIES.includes(body.category)) fail(400, '请选择有效的物品类型和分类');
+      const tags = itemTags(body.tags);
+      return json({ matches: await candidateMatches(db, { ...body, tags, owner_id: me.id }), note: '候选记录仅供核对，不能证明物品归属' });
+    }
     if (route === '/api/demo' && method === 'POST') {
       if (env.DEMO_MODE === 'false') fail(404, '演示模式未开启');
       if (!['owner', 'claimant', 'admin'].includes(body.persona)) fail(400, '请选择有效演示身份');
@@ -120,12 +159,13 @@ export async function handleApi(request, env) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0,10) !== date || date > now().slice(0,10)) fail(400, '日期无效或晚于今天');
       const question = type === 'found' ? field(body, 'question', 4, 120) : '', privateNote = type === 'found' ? field(body, 'private_note', 2, 500) : '';
       const image = body.image || '';
+      const tags = itemTags(body.tags);
       if (typeof image !== 'string' || image.length > 340000 || (image && !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(image))) fail(400, '仅支持 250 KB 内的 PNG/JPEG/WebP 图片');
       // Phone numbers in public text are rejected. All new posts require human moderation.
       if (/1[3-9]\d{9}/.test(title + description)) fail(400, '请移除公开描述中的手机号码');
       const iid = id(), ts = now();
       await db.batch([
-        db.prepare('INSERT INTO items(id,owner_id,type,title,category,place,happened_on,description,question,private_note,image,visual,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)').bind(iid, me.id, type, title, category, place, date, description, question, privateNote, image, ['bag','keys','headphones','book','cup','umbrella'].includes(body.visual) ? body.visual : 'bag', ts, ts),
+        db.prepare('INSERT INTO items(id,owner_id,type,title,category,place,happened_on,description,question,private_note,image,visual,created_at,updated_at,tags) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)').bind(iid, me.id, type, title, category, place, date, description, question, privateNote, image, ['bag','keys','headphones','book','cup','umbrella'].includes(body.visual) ? body.visual : 'bag', ts, ts, JSON.stringify(tags)),
         event(db, iid, me.id, '发布物品', '等待内容审核'),
         notice(db, me.id, iid, '发布成功，等待审核', '管理员审核公开文字和图片后，物品才会出现在广场。')
       ]);
@@ -144,7 +184,8 @@ export async function handleApi(request, env) {
       if (me?.id === item.owner_id) result.private_note = item.private_note;
       const participant = me && (me.id === item.owner_id || claims.length > 0);
       const events = participant ? (await db.prepare('SELECT action,note,created_at FROM events WHERE item_id=? ORDER BY created_at,id').bind(item.id).all()).results : [];
-      return json({ item: result, claims, events });
+      const matches = await candidateMatches(db, { ...item, tags: parseTags(item.tags) });
+      return json({ item: result, claims, events, matches });
     }
     const close = route.match(/^\/api\/items\/([^/]+)\/close$/);
     if (close && method === 'POST') {
@@ -175,6 +216,17 @@ export async function handleApi(request, env) {
       requireUser();
       const rows = await db.prepare('SELECT c.*,i.title,i.owner_id,i.status AS item_status,u.name AS applicant_name FROM claims c JOIN items i ON i.id=c.item_id JOIN users u ON u.id=c.applicant_id WHERE c.applicant_id=? OR i.owner_id=? ORDER BY c.created_at DESC').bind(me.id, me.id).all();
       return json({ claims: rows.results });
+    }
+    const withdraw = route.match(/^\/api\/claims\/([^/]+)\/withdraw$/);
+    if (withdraw && method === 'POST') {
+      requireUser();
+      const claim = await db.prepare('SELECT c.*,i.owner_id FROM claims c JOIN items i ON i.id=c.item_id WHERE c.id=?').bind(withdraw[1]).first();
+      if (!claim) fail(404, '申请不存在');
+      if (claim.applicant_id !== me.id) fail(403, '只有申请者可以撤回');
+      const result = await db.prepare("UPDATE claims SET status='withdrawn',updated_at=? WHERE id=? AND status='pending'").bind(now(), claim.id).run();
+      if (!result.meta.changes) fail(409, '仅待处理的申请可以撤回');
+      await db.batch([event(db, claim.item_id, me.id, '撤回认领申请'), notice(db, claim.owner_id, claim.item_id, '认领申请已撤回', '申请者已撤回该申请，无需继续核验。')]);
+      return json({ ok: true });
     }
     const review = route.match(/^\/api\/claims\/([^/]+)\/review$/);
     if (review && method === 'POST') {
@@ -217,7 +269,11 @@ export async function handleApi(request, env) {
       }
       return json({ ok: true, item: await db.prepare('SELECT id,status FROM items WHERE id=?').bind(claim.item_id).first() });
     }
-    if (route === '/api/notices' && method === 'GET') { requireUser(); return json({ notices: (await db.prepare('SELECT * FROM notices WHERE user_id=? ORDER BY created_at DESC LIMIT 100').bind(me.id).all()).results }); }
+    if (route === '/api/notices' && method === 'GET') {
+      requireUser();
+      const unread = await db.prepare('SELECT count(*) AS total FROM notices WHERE user_id=? AND is_read=0').bind(me.id).first();
+      return json({ notices: (await db.prepare('SELECT * FROM notices WHERE user_id=? ORDER BY created_at DESC,id LIMIT 100').bind(me.id).all()).results, unread_count: unread.total });
+    }
     if (route === '/api/notices/read' && method === 'POST') { requireUser(); await db.prepare('UPDATE notices SET is_read=1 WHERE user_id=?').bind(me.id).run(); return json({ ok: true }); }
     if (route === '/api/admin/items' && method === 'GET') {
       requireAdmin(); return json({ items: (await db.prepare('SELECT i.id,i.title,i.type,i.description,i.image,i.category,i.place,i.moderation,i.status,i.created_at,u.name AS owner_name FROM items i JOIN users u ON u.id=i.owner_id ORDER BY i.created_at DESC LIMIT 100').all()).results });

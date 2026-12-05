@@ -12,7 +12,8 @@ CREATE TABLE IF NOT EXISTS items (
   description TEXT NOT NULL, question TEXT NOT NULL DEFAULT '', private_note TEXT NOT NULL DEFAULT '',
   image TEXT NOT NULL DEFAULT '', visual TEXT NOT NULL DEFAULT 'bag',
   status TEXT NOT NULL DEFAULT 'open', moderation TEXT NOT NULL DEFAULT 'pending',
-  active_claim_id TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+  active_claim_id TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+  tags TEXT NOT NULL DEFAULT '[]'
 );
 CREATE TABLE IF NOT EXISTS claims (
   id TEXT PRIMARY KEY, item_id TEXT NOT NULL REFERENCES items(id),

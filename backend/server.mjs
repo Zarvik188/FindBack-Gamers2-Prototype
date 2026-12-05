@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openDatabase } from './database.mjs';
 import { handleApi } from './service.mjs';
+import { recognizeImage } from './image-ai.mjs';
 const root = path.resolve(fileURLToPath(new URL('../frontend/', import.meta.url)));
 const db = openDatabase(process.env.FINDBACK_DB || new URL('./data/findback.db', import.meta.url));
 const port = Number(process.env.PORT || 5180);
@@ -14,7 +15,7 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname.startsWith('/api/')) {
       const chunks = []; let size = 0;
       for await (const chunk of req) { size += chunk.length; if (size > 400000) { res.writeHead(413); res.end('Request too large'); return; } chunks.push(chunk); }
-      const response = await handleApi(new Request(url, { method: req.method, headers: req.headers, ...(req.method !== 'GET' && req.method !== 'HEAD' ? { body: Buffer.concat(chunks) } : {}) }), { DB: db, DEMO_MODE: process.env.DEMO_MODE || 'true' });
+      const response = await handleApi(new Request(url, { method: req.method, headers: req.headers, ...(req.method !== 'GET' && req.method !== 'HEAD' ? { body: Buffer.concat(chunks) } : {}) }), { DB: db, DEMO_MODE: process.env.DEMO_MODE || 'true', IMAGE_AI: recognizeImage });
       res.writeHead(response.status, Object.fromEntries(response.headers)); res.end(Buffer.from(await response.arrayBuffer())); return;
     }
     const relative = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
